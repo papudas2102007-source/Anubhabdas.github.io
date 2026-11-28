@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,43 +21,25 @@ body {
 
 header {
   padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  text-align: center;
   background: #111629;
 }
 
 .logo {
   color: #a78bfa;
-  font-size: 21px;
+  font-size: 23px;
   font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 12px;
-  font-size: 13px;
 }
 
 .hero {
   text-align: center;
-  padding: 75px 15px;
+  padding: 65px 15px;
   background: linear-gradient(135deg,#151b38,#080b16);
 }
 
-.profile {
-  width: 135px;
-  height: 135px;
-  border-radius: 50%;
-  border: 4px solid #a78bfa;
-  object-fit: cover;
-  background: #252b45;
-}
-
 .hero h1 {
-  font-size: 32px;
-  margin-top: 22px;
+  font-size: 34px;
+  margin-bottom: 15px;
 }
 
 .hero h1 span {
@@ -67,29 +48,41 @@ nav a {
 
 .hero p {
   color: #c3c5d2;
-  margin-top: 15px;
   line-height: 1.7;
 }
 
-.btn {
-  display: inline-block;
-  background: #8b5cf6;
-  color: white;
-  padding: 13px 24px;
-  border-radius: 8px;
-  text-decoration: none;
-  margin-top: 22px;
-}
-
 section {
-  padding: 55px 18px;
+  padding: 45px 18px;
 }
 
 h2 {
   text-align: center;
   color: #a78bfa;
-  margin-bottom: 30px;
-  font-size: 27px;
+  margin-bottom: 25px;
+}
+
+.slideshow {
+  max-width: 700px;
+  height: 350px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 2px solid #a78bfa;
+  background: #171d32;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.slide.active {
+  opacity: 1;
 }
 
 .about {
@@ -100,67 +93,25 @@ h2 {
   line-height: 1.9;
 }
 
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 20px;
-}
-
-.project {
-  background: #171d32;
-  padding: 15px;
-  border-radius: 12px;
-  border: 1px solid #292f4b;
-}
-
-.thumbnail {
-  height: 155px;
-  border-radius: 9px;
-  background: linear-gradient(135deg,#7045c5,#171d32);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-}
-
-.project h3 {
-  margin-top: 15px;
-}
-
-.project p {
-  color: #b7bac9;
-  margin-top: 8px;
-  font-size: 14px;
-}
-
-.skills {
-  text-align: center;
-}
-
-.skill {
-  display: inline-block;
-  padding: 13px 20px;
-  margin: 7px;
-  background: #202742;
-  border-radius: 8px;
-  color: #ddd5ff;
-}
-
 .contact {
   text-align: center;
   background: #111629;
 }
 
-.contact p {
-  color: #ccc;
-  margin-bottom: 10px;
+.contact a {
+  display: inline-block;
+  margin: 10px;
+  padding: 13px 22px;
+  background: #8b5cf6;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
 }
 
 footer {
-  padding: 25px;
   text-align: center;
-  color: #999;
-  font-size: 13px;
+  padding: 20px;
+  color: #aaa;
 }
 </style>
 </head>
@@ -168,88 +119,61 @@ footer {
 <body>
 
 <header>
-  <div class="logo">AI MASTER</div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#projects">Work</a>
-    <a href="#skills">Skills</a>
-  </nav>
+  <div class="logo">ANUBHAB</div>
 </header>
 
 <div class="hero">
-  <img class="profile"
-  src="YOUR-PHOTO-LINK"
-  alt="Anubhab Das">
-
-  <h1>I'm <span>Anubhab Das</span></h1>
-
-  <p>Video Editor | Creative Designer<br>
-  Welcome to my creative world!</p>
-
-  <a href="#projects" class="btn">Explore My Work</a>
+  <h1>ANUBHAB <span>DAS</span></h1>
+  <p>Professional Video Editing & Creative Design</p>
+  <p>Welcome to my creative portfolio</p>
 </div>
 
-<section id="about">
-  <h2>About Me</h2>
+<section>
+  <h2>MY CREATIVE GALLERY</h2>
+
+  <div class="slideshow">
+    <img class="slide active" src="SAVE_20260516_212146.jpg" alt="My work 1">
+    <img class="slide" src="1763989064449.jpg" alt="My work 2">
+    <img class="slide" src="1000019607.jpg" alt="My work 3">
+  </div>
+</section>
+
+<section>
+  <h2>ABOUT ME</h2>
   <div class="about">
-    Hello! I'm Anubhab Das.
-    I love video editing, creative designs,
-    cinematic effects and creating amazing videos.
-    This is my personal editing portfolio.
+    I am Anubhab Das. I love video editing,
+    creative design, poster making and
+    thumbnail creation. Welcome to my portfolio.
   </div>
 </section>
 
-<section id="projects">
-  <h2>My Editing Projects</h2>
+<section class="contact" id="contact">
+  <h2>CONTACT ME</h2>
 
-  <div class="projects">
+  <a href="https://www.youtube.com/@Sagarculture" target="_blank">
+    YouTube
+  </a>
 
-    <div class="project">
-      <div class="thumbnail">▶</div>
-      <h3>Cinematic Editing</h3>
-      <p>My cinematic video editing projects.</p>
-    </div>
-
-    <div class="project">
-      <div class="thumbnail">▶</div>
-      <h3>Reels Editing</h3>
-      <p>Creative short video editing projects.</p>
-    </div>
-
-    <div class="project">
-      <div class="thumbnail">▶</div>
-      <h3>Special Effects</h3>
-      <p>My creative effects and transitions.</p>
-    </div>
-
-  </div>
-</section>
-
-<section id="skills">
-  <h2>My Skills</h2>
-
-  <div class="skills">
-    <span class="skill">CapCut</span>
-    <span class="skill">VN Editor</span>
-    <span class="skill">Video Editing</span>
-    <span class="skill">Color Grading</span>
-    <span class="skill">Transitions</span>
-    <span class="skill">AI Editing</span>
-  </div>
-</section>
-
-<section class="contact">
-  <h2>Let's Connect</h2>
-  <p>Follow me on social media</p>
-
-  <a class="btn" href="#">Facebook</a>
-  <a class="btn" href="#">Instagram</a>
+  <a href="#" target="_blank">Instagram</a>
+  <a href="#" target="_blank">WhatsApp</a>
 </section>
 
 <footer>
-  © 2026 AI Master Anubhab | All Rights Reserved
+  © 2026 ANUBHAB DAS |Anubhab Das
 </footer>
 
+<script>
+const slides = document.querySelectorAll(".slide");
+let currentSlide = 0;
+
+setInterval(function() {
+  slides[currentSlide].classList.remove("active");
+
+  currentSlide = (currentSlide + 1) % slides.length;
+
+  slides[currentSlide].classList.add("active");
+}, 3000);
+</script>
+
 </body>
-  </html>
-  
+</html>
