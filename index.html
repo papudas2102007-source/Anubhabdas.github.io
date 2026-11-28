@@ -3,115 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Master Anubhab | Video Editor</title>
+<title>অনুভব দাস</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-  scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background: #080b16;
-  color: white;
+    font-family: Arial, sans-serif;
+    background: #101018;
+    color: white;
+    text-align: center;
 }
 
 header {
-  padding: 20px;
-  text-align: center;
-  background: #111629;
+    padding: 28px 15px;
+    background: linear-gradient(135deg, #17172b, #34345a);
 }
 
-.logo {
-  color: #a78bfa;
-  font-size: 23px;
-  font-weight: bold;
+header h1 {
+    font-size: 34px;
+    letter-spacing: 2px;
 }
 
-.hero {
-  text-align: center;
-  padding: 65px 15px;
-  background: linear-gradient(135deg,#151b38,#080b16);
-}
-
-.hero h1 {
-  font-size: 34px;
-  margin-bottom: 15px;
-}
-
-.hero h1 span {
-  color: #a78bfa;
-}
-
-.hero p {
-  color: #c3c5d2;
-  line-height: 1.7;
-}
-
-section {
-  padding: 45px 18px;
-}
-
-h2 {
-  text-align: center;
-  color: #a78bfa;
-  margin-bottom: 25px;
+header p {
+    margin-top: 8px;
+    color: #ddd;
 }
 
 .slideshow {
-  max-width: 700px;
-  height: 350px;
-  margin: auto;
-  position: relative;
-  overflow: hidden;
-  border-radius: 15px;
-  border: 2px solid #a78bfa;
-  background: #171d32;
+    width: 92%;
+    max-width: 850px;
+    height: 430px;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #000;
+    background: #222;
 }
 
-.slide {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  position: absolute;
-  opacity: 0;
-  transition: opacity 0.8s ease;
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
 }
 
-.slide.active {
-  opacity: 1;
+.slideshow img.active {
+    display: block;
 }
 
-.about {
-  max-width: 650px;
-  margin: auto;
-  text-align: center;
-  color: #c6c8d5;
-  line-height: 1.9;
+h2 {
+    margin: 35px 0 20px;
+    font-size: 28px;
+    color: #ffd166;
 }
 
-.contact {
-  text-align: center;
-  background: #111629;
+.video-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 10px 15px 35px;
 }
 
-.contact a {
-  display: inline-block;
-  margin: 10px;
-  padding: 13px 22px;
-  background: #8b5cf6;
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
+.video-card {
+    display: block;
+    width: 90%;
+    max-width: 380px;
+    text-decoration: none;
+    color: white;
+    background: #222230;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.video-card:hover {
+    transform: scale(1.04);
+}
+
+.video-card img {
+    width: 100%;
+    display: block;
+}
+
+.video-card h3 {
+    padding: 15px;
+    font-size: 19px;
+}
+
+.channel {
+    margin: 20px 0 40px;
+}
+
+.channel a {
+    display: inline-block;
+    background: #e62117;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 footer {
-  text-align: center;
-  padding: 20px;
-  color: #aaa;
+    padding: 20px;
+    background: #08080d;
+    color: #aaa;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .slideshow {
+        height: 280px;
+    }
 }
 </style>
 </head>
@@ -119,59 +131,60 @@ footer {
 <body>
 
 <header>
-  <div class="logo">ANUBHAB</div>
+    <h1>অনুভব দাস</h1>
+    <p>Welcome to my website</p>
 </header>
 
-<div class="hero">
-  <h1>ANUBHAB <span>DAS</span></h1>
-  <p>Professional Video Editing & Creative Design</p>
-  <p>Welcome to my creative portfolio</p>
+<!-- PHOTO SLIDESHOW -->
+<div class="slideshow">
+    <img src="SAVE_20260516_212146.jpg" class="active" alt="Photo 1">
+    <img src="1763989064449.jpg" alt="Photo 2">
+    <img src="1000019607.jpg" alt="Photo 3">
+    <img src="file_0000000093888211a6e919e61c3aaabd.png" alt="Photo 4">
 </div>
 
-<section>
-  <h2>MY CREATIVE GALLERY</h2>
+<!-- POPULAR SONG VIDEOS -->
+<h2>Popular Song</h2>
 
-  <div class="slideshow">
-    <img class="slide active" src="SAVE_20260516_212146.jpg" alt="My work 1">
-    <img class="slide" src="1763989064449.jpg" alt="My work 2">
-    <img class="slide" src="1000019607.jpg" alt="My work 3">
-  </div>
-</section>
+<div class="video-container">
 
-<section>
-  <h2>ABOUT ME</h2>
-  <div class="about">
-    I am Anubhab Das. I love video editing,
-    creative design, poster making and
-    thumbnail creation. Welcome to my portfolio.
-  </div>
-</section>
+    <a class="video-card"
+       href="https://youtu.be/PM8Nq1LuwCw"
+       target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/PM8Nq1LuwCw/hqdefault.jpg"
+             alt="Popular Song Video 1">
+        <h3>Watch Video 1</h3>
+    </a>
 
-<section class="contact" id="contact">
-  <h2>CONTACT ME</h2>
+    <a class="video-card"
+       href="https://youtu.be/fBVS6wn1pwQ"
+       target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/fBVS6wn1pwQ/hqdefault.jpg"
+             alt="Popular Song Video 2">
+        <h3>Watch Video 2</h3>
+    </a>
 
-  <a href="https://www.youtube.com/@Sagarculture" target="_blank">
-    YouTube
-  </a>
+</div>
 
-  <a href="#" target="_blank">Instagram</a>
-  <a href="#" target="_blank">WhatsApp</a>
-</section>
+<div class="channel">
+    <a href="https://www.youtube.com/@Sagarculture"
+       target="_blank" rel="noopener">
+       Visit YouTube Channel
+    </a>
+</div>
 
 <footer>
-  © 2026 ANUBHAB DAS |Anubhab Das & Times 
+    © 2026 Anubhab Das. All Rights Reserved.
 </footer>
 
 <script>
-const slides = document.querySelectorAll(".slide");
+const slides = document.querySelectorAll(".slideshow img");
 let currentSlide = 0;
 
-setInterval(function() {
-  slides[currentSlide].classList.remove("active");
-
-  currentSlide = (currentSlide + 1) % slides.length;
-
-  slides[currentSlide].classList.add("active");
+setInterval(() => {
+    slides[currentSlide].classList.remove("active");
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add("active");
 }, 3000);
 </script>
 
