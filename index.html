@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> Sagar Culture </title>
+
+<title>Sagar Culture | Anubhab Das</title>
+
 <style>
 * {
     margin: 0;
@@ -24,7 +27,8 @@ body {
     overflow-x: hidden;
 }
 
-/* Rotating flower background */
+/* ANIMATED GRAPHIC FLOWER BACKGROUND */
+
 body::before {
     content: "";
     position: fixed;
@@ -36,24 +40,27 @@ body::before {
     pointer-events: none;
     z-index: 0;
     opacity: 0.22;
-    background:
-        repeating-conic-gradient(
-            from 0deg,
-            rgba(255,255,255,0.85) 0deg 18deg,
-            transparent 18deg 45deg
-        );
+
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255,255,255,0.85) 0deg 18deg,
+        transparent 18deg 45deg
+    );
+
     mask-image: radial-gradient(
         circle,
         #000 0%,
         #000 62%,
         transparent 72%
     );
+
     -webkit-mask-image: radial-gradient(
         circle,
         #000 0%,
         #000 62%,
         transparent 72%
     );
+
     animation: flowerSpin 35s linear infinite;
 }
 
@@ -66,22 +73,52 @@ body::before {
     }
 }
 
+body::after {
+    content: "";
+    position: fixed;
+    width: 240px;
+    height: 240px;
+    left: -100px;
+    bottom: 30px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+    box-shadow:
+        0 0 30px rgba(255,255,255,0.25),
+        0 0 70px rgba(8,123,72,0.12);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatGraphic 9s ease-in-out infinite alternate;
+}
+
+@keyframes floatGraphic {
+    from {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+    }
+    to {
+        transform: translateY(-70px) rotate(180deg) scale(1.15);
+    }
+}
+
 body > * {
     position: relative;
     z-index: 1;
 }
+
+/* HEADER */
 
 header {
     padding: 22px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     background: rgba(255,255,255,0.35);
     backdrop-filter: blur(8px);
 }
 
 .logo {
-    font-size: 22px;
+    font-size: 25px;
     font-weight: bold;
     color: #087b48;
 }
@@ -90,8 +127,11 @@ nav a {
     color: #26332d;
     text-decoration: none;
     margin-left: 15px;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: bold;
 }
+
+/* HOME INTRODUCTION */
 
 .hero {
     padding: 65px 7% 35px;
@@ -110,7 +150,10 @@ nav a {
 .hero p {
     color: #45534a;
     margin-top: 12px;
+    line-height: 1.7;
 }
+
+/* PHOTO SLIDESHOW */
 
 .slider {
     width: 86%;
@@ -121,6 +164,7 @@ nav a {
     overflow: hidden;
     border-radius: 18px;
     border: 1px solid rgba(40,60,40,0.25);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
 }
 
 .slide {
@@ -135,6 +179,8 @@ nav a {
 .slide.active {
     opacity: 1;
 }
+
+/* SECTIONS */
 
 section {
     padding: 45px 7%;
@@ -151,9 +197,14 @@ h2 span {
     color: #087b48;
 }
 
+/* GALLERY */
+
 .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
     gap: 18px;
 }
 
@@ -163,6 +214,84 @@ h2 span {
     object-fit: cover;
     border-radius: 12px;
     border: 1px solid rgba(40,60,40,0.25);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    transition: transform 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* YOUTUBE VIDEO CARDS */
+
+.video-container {
+    width: 86%;
+    max-width: 1000px;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 22px;
+}
+
+.video-card {
+    display: block;
+    text-decoration: none;
+    color: #26332d;
+    background: rgba(255,255,255,0.75);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.video-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.18);
+}
+
+.video-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+.video-card h3 {
+    padding: 15px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* YOUTUBE CHANNEL */
+
+.channel {
+    text-align: center;
+    margin: 30px auto;
+}
+
+.channel a {
+    display: inline-block;
+    background: #e60000;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.channel a:hover {
+    background: #a90000;
+    transform: scale(1.05);
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
 }
 
 .contact a {
@@ -176,6 +305,8 @@ h2 span {
     font-weight: bold;
 }
 
+/* FOOTER */
+
 footer {
     text-align: center;
     padding: 25px;
@@ -183,7 +314,15 @@ footer {
     background: rgba(255,255,255,0.3);
 }
 
+/* MOBILE RESPONSIVE */
+
 @media(max-width:600px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
     .hero h1 {
         font-size: 29px;
     }
@@ -193,8 +332,8 @@ footer {
     }
 
     nav a {
-        margin-left: 7px;
-        font-size: 11px;
+        margin: 5px;
+        font-size: 12px;
     }
 
     body::before {
@@ -203,94 +342,185 @@ footer {
         right: -35px;
         top: 90px;
     }
-}
-    channel a {
-        display: inline-block; background: #e60000; 
-               color: white; 
-               padding: 12px 24px; border-radius: 
-            30px; text-decoration: none; font-weight: bold;
-              }
-    .channel { text-align: center; margin: 20px auto;}
-    h2 {
-    text-align: center;
-    }.channel {
-    text-align: center;
+
+    .video-card img {
+        height: 190px;
+    }
 }
 
-.channel a {
-    display: inline-block;
-}
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-    
-    <h1>Sagar Culture</h1>
-    <p>Welcome to my website</p>
+
+    <div class="logo">Sagar Culture</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#videos">Videos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
 </header>
 
-<!-- PHOTO SLIDESHOW -->
-<div class="slider">
-    <img src="SAVE_20260516_212146.jpg" class="slide active" alt="Photo 1">
-    <img src="1763989064449.jpg" class="slide" alt="Photo 2">
-    <img src="1000019607.jpg" class="slide" alt="Photo 3">
-    <img src="file_0000000093888211a6e919e61c3aaabd.png" class="slide" alt="Photo 4">
-    <img src="1763989064449.jpg" class="slide" alt="photo 5">
-        <img src="1000019607.jpg" class="slide" alt="photo 6">
+<!-- HOME INTRODUCTION -->
+
+<div class="hero" id="home">
+
+    <h1>Welcome to <span>Sagar Culture</span></h1>
+
+    <p>
+        Welcome to my website.
+        Explore photos, music and culture.
+        Thank you for visiting!
+    </p>
+
 </div>
-    
+
+<!-- PHOTO SLIDESHOW -->
+
+<div class="slider">
+
+    <img src="SAVE_20260516_212146.jpg"
+         class="slide active" alt="Photo 1">
+
+    <img src="1763989064449.jpg"
+         class="slide" alt="Photo 2">
+
+    <img src="1000019607.jpg"
+         class="slide" alt="Photo 3">
+
+    <img src="file_0000000093888211a6e919e61c3aaabd.png"
+         class="slide" alt="Photo 4">
+
+    <img src="1763989064449.jpg"
+         class="slide" alt="Photo 5">
+
+    <img src="1000019607.jpg"
+         class="slide" alt="Photo 6">
+
+</div>
+
+<!-- PHOTO GALLERY -->
+
+<section id="gallery">
+
+    <h2>My <span>Gallery</span></h2>
+
+    <div class="gallery">
+
+        <img src="SAVE_20260516_212146.jpg" alt="Gallery 1">
+
+        <img src="1763989064449.jpg" alt="Gallery 2">
+
+        <img src="1000019607.jpg" alt="Gallery 3">
+
+        <img src="file_0000000093888211a6e919e61c3aaabd.png"
+             alt="Gallery 4">
+
+    </div>
+
+</section>
 
 <!-- POPULAR SONG VIDEOS -->
-<h2>Popular Song</h2>
 
-<div class="video-container">
+<section id="videos">
 
-    <a class="video-card"
-       href="https://youtu.be/PM8Nq1LuwCw"
-       target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/PM8Nq1LuwCw/hqdefault.jpg"
-             alt="Popular Song Video 1">
-        <h3>Watch Video 1</h3>
-    </a>
+    <h2>Popular <span>Song</span></h2>
 
-    <a class="video-card"
-       href="https://youtu.be/fBVS6wn1pwQ"
-       target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/fBVS6wn1pwQ/hqdefault.jpg"
-             alt="Popular Song Video 2">
-        <h3>Watch Video 2</h3>
-    </a>
-    <a class="video-card"
-       href="https://youtu.be/fBVS6wn1pwQ"
-       target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/FzOrMFFxuqE/maxresdefault.jpg⁠"
-             alt="Popular Song Video 3">
-        <h3>Watch Video 3</h3>
-    </a>
-</div>
+    <div class="video-container">
 
-<div class="channel">
-    <a href="https://www.youtube.com/@Sagarculture"
-       target="_blank" rel="noopener">
-       Visit YouTube Channel
-    </a>
-</div>
+        <a class="video-card"
+           href="https://youtu.be/PM8Nq1LuwCw"
+           target="_blank" rel="noopener">
+
+            <img src="https://img.youtube.com/vi/PM8Nq1LuwCw/hqdefault.jpg"
+                 alt="Popular Song Video 1">
+
+            <h3>Watch Video 1</h3>
+
+        </a>
+
+        <a class="video-card"
+           href="https://youtu.be/fBVS6wn1pwQ"
+           target="_blank" rel="noopener">
+
+            <img src="https://img.youtube.com/vi/fBVS6wn1pwQ/hqdefault.jpg"
+                 alt="Popular Song Video 2">
+
+            <h3>Watch Video 2</h3>
+
+        </a>
+
+        <a class="video-card"
+           href="https://youtu.be/fBVS6wn1pwQ"
+           target="_blank" rel="noopener">
+
+            <img src="https://i.ytimg.com/vi/FzOrMFFxuqE/maxresdefault.jpg"
+                 alt="Popular Song Video 3">
+
+            <h3>Watch Video 3</h3>
+
+        </a>
+
+    </div>
+
+    <!-- YOUTUBE CHANNEL -->
+
+    <div class="channel">
+
+        <a href="https://www.youtube.com/@Sagarculture"
+           target="_blank" rel="noopener">
+
+            Visit YouTube Channel
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+    <h2>Contact <span>Me</span></h2>
+
+    <p>Thank you for visiting Sagar Culture.</p>
+
+</section>
+
+<!-- FOOTER -->
 
 <footer>
+
     © 2026 Anubhab Das. All Rights Reserved.
+
 </footer>
 
+<!-- SLIDESHOW SCRIPT -->
+
 <script>
+
 const slides = document.querySelectorAll(".slider .slide");
+
 let currentSlide = 0;
 
 setInterval(() => {
+
     slides[currentSlide].classList.remove("active");
+
     currentSlide = (currentSlide + 1) % slides.length;
+
     slides[currentSlide].classList.add("active");
+
 }, 3000);
+
 </script>
 
 </body>
