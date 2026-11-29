@@ -11,6 +11,175 @@
     box-sizing: border-box;
 }
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagar Culture Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#07152d,#25104b,#07152d);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animated flower background */
+.flower {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    animation: rotate 25s linear infinite;
+    opacity: .35;
+    pointer-events: none;
+}
+
+.petal {
+    position: absolute;
+    width: 110px;
+    height: 180px;
+    background: linear-gradient(135deg,#ffb4e6,#8b5cf6);
+    border-radius: 100% 0 100% 0;
+    left: 135px;
+    top: 10px;
+    transform-origin: 50% 180px;
+}
+
+.petal:nth-child(2) {transform:rotate(45deg);}
+.petal:nth-child(3) {transform:rotate(90deg);}
+.petal:nth-child(4) {transform:rotate(135deg);}
+.petal:nth-child(5) {transform:rotate(180deg);}
+.petal:nth-child(6) {transform:rotate(225deg);}
+.petal:nth-child(7) {transform:rotate(270deg);}
+.petal:nth-child(8) {transform:rotate(315deg);}
+
+@keyframes rotate {
+    from {transform:translate(-50%,-50%) rotate(0deg);}
+    to {transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+.login-box {
+    width: 90%;
+    max-width: 390px;
+    padding: 30px 25px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 22px;
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(0,0,0,.4);
+    text-align: center;
+    z-index: 2;
+}
+
+.logo {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    background: white;
+}
+
+h1 {
+    font-size: 27px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #d9caff;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 10px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #ddd;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg,#a855f7,#ec4899);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.admin {
+    margin-top: 22px;
+    color: #e8d7ff;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+</div>
+
+<div class="login-box">
+
+    <img class="logo"
+         src="1000019607.jpg"
+         alt="Sagar Culture Logo">
+
+    <h1>SAGAR CULTURE</h1>
+    <p class="subtitle">Welcome Back</p>
+
+    <form onsubmit="return false;">
+        <input type="text" placeholder="Login ID" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">LOGIN</button>
+    </form>
+
+    <div class="admin">
+        ADMIN ACCESS
+    </div>
+
+</div>
+
+</body>
+</html>
+
 body {
     background: linear-gradient(
         to bottom,
