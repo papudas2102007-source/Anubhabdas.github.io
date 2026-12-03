@@ -1,689 +1,446 @@
 <!DOCTYPE html>
-<html lang="en">
-<head> 
-    
-<meta name="google-site-verification" content="QEuMyRuwzKLz3X4FQyKvOxmK7JS3XcEf9IdDdfL7as4" />
-<title>Sagar Culture</title>
-
+<html lang="bn">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="google-site-verification" content="QEuMyRuwzKLz3X4FQyKvOxmK7JS3XcEf9IdDdfL7as4">
 <title>Sagar Culture | Anubhab Das</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:linear-gradient(to bottom,#f5a45b,#fffaf0 48%,#b8dfb1);
+ color:#26332d;font-family:Arial,sans-serif;overflow-x:hidden
 }
 
-body {
-    background: linear-gradient(
-        to bottom,
-        #f5a45b 0%,
-        #fffaf0 48%,
-        #b8dfb1 100%
-    );
-    color: #26332d;
-    font-family: Arial, sans-serif;
-    position: relative;
-    overflow-x: hidden;
+/* Rotating professional alpana flowers */
+.alpana{
+ position:fixed;
+ width:230px;height:230px;
+ pointer-events:none;
+ z-index:0;
+ opacity:.22;
+ animation:flowerRotate 45s linear infinite;
+}
+.alpana svg{width:100%;height:100%}
+.alpana path,.alpana circle,.alpana ellipse{
+ fill:none;stroke:white;stroke-width:1.7;
+ stroke-linecap:round;stroke-linejoin:round
+}
+.alpana.one{top:110px;right:-65px}
+.alpana.two{
+ bottom:80px;left:-75px;
+ width:270px;height:270px;
+ animation-direction:reverse;
+ animation-duration:55s
+}
+@keyframes flowerRotate{
+ from{transform:rotate(0deg)}
+ to{transform:rotate(360deg)}
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    width: 380px;
-    height: 380px;
-    top: 65px;
-    right: 4%;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.22;
-    background: repeating-conic-gradient(
-        from 0deg,
-        rgba(255,255,255,0.85) 0deg 18deg,
-        transparent 18deg 45deg
-    );
-    mask-image: radial-gradient(circle, #000 0%, #000 62%, transparent 72%);
-    -webkit-mask-image: radial-gradient(circle, #000 0%, #000 62%, transparent 72%);
-    animation: flowerSpin 35s linear infinite;
+/* Content above decoration */
+header,main,section,footer{
+ position:relative;z-index:1
 }
 
-@keyframes flowerSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+header{
+ position:sticky;top:0;z-index:10;
+ background:rgba(255,250,240,.88);
+ backdrop-filter:blur(10px);
+ padding:12px 5%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ box-shadow:0 3px 15px #00000012
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:48px;height:48px;object-fit:contain}
+.logo h2{font-size:21px;color:#28543b}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{
+ text-decoration:none;color:#28543b;
+ font-weight:bold;font-size:14px
+}
+nav a:hover{color:#e77c27}
+
+.hero{text-align:center;padding:65px 15px 35px}
+.hero h1{font-size:clamp(30px,5vw,48px);color:#28543b}
+.hero p{margin-top:12px;font-size:17px}
+
+section{padding:45px 6%}
+.section-title{
+ text-align:center;font-size:29px;
+ color:#28543b;margin-bottom:28px
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    width: 240px;
-    height: 240px;
-    left: -100px;
-    bottom: 30px;
-    border: 2px solid rgba(255,255,255,0.35);
-    border-radius: 50%;
-    box-shadow: 0 0 30px rgba(255,255,255,0.25),
-                0 0 70px rgba(8,123,72,0.12);
-    pointer-events: none;
-    z-index: 0;
-    animation: floatGraphic 9s ease-in-out infinite alternate;
+/* Slideshow */
+.slideshow{
+ max-width:900px;margin:auto;
+ overflow:hidden;border-radius:18px;
+ box-shadow:0 8px 25px #0002
+}
+.slideshow img{
+ width:100%;height:420px;
+ object-fit:cover;display:block
 }
 
-@keyframes floatGraphic {
-    from { transform: translateY(0) rotate(0deg) scale(0.9); }
-    to { transform: translateY(-70px) rotate(180deg) scale(1.15); }
+/* Gallery */
+.gallery-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:25px;max-width:1000px;margin:auto
+}
+.gallery-card{
+ position:relative;overflow:hidden;
+ border-radius:17px;background:white;
+ box-shadow:0 7px 20px #0002;
+ transition:transform .4s,box-shadow .4s
+}
+.gallery-image{position:relative;overflow:hidden}
+.gallery-image img{
+ width:100%;height:290px;object-fit:cover;
+ display:block;transition:transform .5s
+}
+.gallery-card:hover{
+ transform:translateY(-12px);
+ box-shadow:0 15px 30px #0003
+}
+.gallery-card:hover .gallery-image img{
+ transform:scale(1.08)
+}
+.gallery-overlay{
+ position:absolute;inset:0;
+ display:flex;align-items:flex-end;
+ padding:20px;color:white;
+ background:linear-gradient(transparent,rgba(0,0,0,.7))
+}
+.gallery-overlay::before{
+ content:"";position:absolute;
+ left:12px;top:20%;height:0;width:4px;
+ border-radius:5px;
+ background:linear-gradient(to bottom,#ffcf70,#ff6b6b,#a66cff);
+ transition:height .5s
+}
+.gallery-card:hover .gallery-overlay::before{
+ height:65%
+}
+.gallery-overlay h3{position:relative;font-size:19px}
+.gallery-caption{
+ padding:15px;text-align:center;color:#28543b
 }
 
-body > * {
-    position: relative;
-    z-index: 1;
+/* Moving address */
+.address-marquee{
+ overflow:hidden;white-space:nowrap;
+ background:#28543b;color:white;
+ padding:14px 0;margin:15px 0;
+ border-radius:8px
+}
+.address-track{
+ display:inline-flex;
+ animation:marquee 22s linear infinite
+}
+.address-marquee:hover .address-track{
+ animation-play-state:paused
+}
+.address-track span{
+ padding-right:60px;font-weight:bold
+}
+@keyframes marquee{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
 }
 
-/* HEADER */
+/* Videos */
+.video-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:22px;max-width:1100px;margin:auto
+}
+.video-card{
+ background:white;border-radius:14px;
+ overflow:hidden;box-shadow:0 5px 18px #0002;
+ transition:transform .3s
+}
+.video-card:hover{transform:translateY(-7px)}
+.video-card img{width:100%;display:block}
+.video-card h3{
+ padding:14px;text-align:center;color:#28543b
+}
+.video-card a{text-decoration:none}
 
-header {
-    padding: 15px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    background: rgba(255,255,255,0.35);
-    backdrop-filter: blur(8px);
+/* Welcome */
+.welcome{
+ max-width:900px;margin:auto;
+ background:#ffffffb8;padding:28px;
+ border-radius:16px;line-height:1.9;
+ box-shadow:0 5px 20px #0001
+}
+.welcome h2{text-align:center;color:#28543b;margin-bottom:18px}
+.welcome p{margin-bottom:12px}
+
+/* Contact */
+.contact-box{
+ max-width:750px;margin:auto;
+ background:#ffffffc9;padding:28px;
+ border-radius:16px;text-align:center;
+ box-shadow:0 5px 20px #0002
+}
+.contact-buttons{
+ display:flex;flex-wrap:wrap;
+ justify-content:center;gap:12px;margin-top:20px
+}
+.contact-buttons a,.contact-buttons button{
+ border:0;border-radius:30px;padding:12px 20px;
+ background:#28543b;color:white;
+ text-decoration:none;font-size:14px;
+ cursor:pointer
+}
+.contact-buttons a:hover,.contact-buttons button:hover{
+ background:#e77c27
+}
+.contact-buttons button:disabled{
+ opacity:.5;cursor:not-allowed
+}
+.contact-note{margin-top:16px;word-break:break-word}
+
+footer{
+ text-align:center;padding:22px;
+ background:#28543b;color:white
 }
 
-.logo-area {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.logo-image {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid white;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #087b48;
-}
-
-nav a {
-    color: #26332d;
-    text-decoration: none;
-    margin-left: 15px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-/* HOME */
-
-.hero {
-    padding: 65px 7% 35px;
-    text-align: center;
-}
-
-.hero h1 {
-    font-size: 38px;
-    letter-spacing: 2px;
-}
-
-.hero h1 span {
-    color: #e47721;
-}
-
-.hero p {
-    color: #45534a;
-    margin-top: 12px;
-    line-height: 1.7;
-}
-
-/* SLIDESHOW */
-
-.slider {
-    width: 86%;
-    max-width: 850px;
-    height: 420px;
-    margin: 25px auto;
-    position: relative;
-    overflow: hidden;
-    border-radius: 18px;
-    border: 1px solid rgba(40,60,40,0.25);
-    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
-}
-
-.slide {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 1s;
-}
-
-.slide.active {
-    opacity: 1;
-}
-
-/* SECTIONS */
-
-section {
-    padding: 45px 7%;
-    text-align: center;
-}
-
-h2 {
-    font-size: 27px;
-    margin-bottom: 25px;
-    color: #26332d;
-}
-
-h2 span {
-    color: #087b48;
-}
-
-/* GALLERY */
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.gallery-card {
-    background: rgba(255,255,255,0.75);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
-    transition: transform 0.3s;
-}
-
-.gallery-card:hover {
-    transform: translateY(-6px);
-}
-
-.gallery-card img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    display: block;
-}
-
-.gallery-caption {
-    padding: 16px 10px;
-    font-size: 17px;
-    font-weight: bold;
-    color: #087b48;
-}
-
-.gallery-subtitle {
-    font-size: 14px;
-    color: #e47721;
-    margin-top: 7px;
-    font-weight: bold;
-}
-
-/* VIDEOS */
-
-.video-container {
-    width: 86%;
-    max-width: 1000px;
-    margin: 25px auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.video-card {
-    display: block;
-    text-decoration: none;
-    color: #26332d;
-    background: rgba(255,255,255,0.75);
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.video-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 14px 28px rgba(0,0,0,0.18);
-}
-
-.video-card img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-    display: block;
-}
-
-.video-card h3 {
-    padding: 15px;
-    text-align: center;
-    font-size: 17px;
-}
-
-/* YOUTUBE CHANNEL */
-
-.channel {
-    text-align: center;
-    margin: 30px auto;
-}
-
-.channel a {
-    display: inline-block;
-    background: #e60000;
-    color: white;
-    padding: 13px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.channel a:hover {
-    background: #a90000;
-    transform: scale(1.05);
-}
-
-/* WELCOME MESSAGE */
-
-.welcome-message {
-    width: 86%;
-    max-width: 950px;
-    margin: 20px auto 45px;
-    padding: 30px;
-    background: rgba(255,255,255,0.65);
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.10);
-    text-align: center;
-    line-height: 1.9;
-}
-
-.welcome-message h2 {
-    color: #087b48;
-    margin-bottom: 18px;
-}
-
-.welcome-message p {
-    margin-bottom: 12px;
-    color: #45534a;
-}
-
-/* CONTACT */
-
-.contact {
-    text-align: center;
-}
-
-.contact a {
-    display: inline-block;
-    margin: 8px;
-    padding: 13px 22px;
-    border-radius: 8px;
-    background: #087b48;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* FOOTER */
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #34483a;
-    background: rgba(255,255,255,0.3);
-}
-
-/* MOBILE */
-
-@media(max-width:600px) {
-    header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .hero h1 {
-        font-size: 29px;
-    }
-
-    .slider {
-        height: 280px;
-    }
-
-    nav a {
-        margin: 5px;
-        font-size: 12px;
-    }
-
-    body::before {
-        width: 250px;
-        height: 250px;
-        right: -35px;
-        top: 90px;
-    }
-
-    .video-card img {
-        height: 190px;
-    }
-
-    .logo-image {
-        width: 48px;
-        height: 48px;
-    }
-
-    .welcome-message {
-        padding: 20px;
-    }
+@media(max-width:600px){
+ header{flex-direction:column;gap:12px}
+ nav{justify-content:center;gap:12px}
+ .slideshow img{height:260px}
+ section{padding:35px 5%}
+ .alpana{width:160px;height:160px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
+<!-- Decorative rotating flowers -->
+<div class="alpana one">
+<svg viewBox="0 0 200 200">
+ <circle cx="100" cy="100" r="18"/>
+ <circle cx="100" cy="100" r="7"/>
+ <g>
+  <ellipse cx="100" cy="65" rx="13" ry="30"/>
+  <ellipse cx="100" cy="135" rx="13" ry="30"/>
+  <ellipse cx="65" cy="100" rx="30" ry="13"/>
+  <ellipse cx="135" cy="100" rx="30" ry="13"/>
+  <ellipse cx="75" cy="75" rx="12" ry="29" transform="rotate(-45 75 75)"/>
+  <ellipse cx="125" cy="75" rx="12" ry="29" transform="rotate(45 125 75)"/>
+  <ellipse cx="75" cy="125" rx="12" ry="29" transform="rotate(45 75 125)"/>
+  <ellipse cx="125" cy="125" rx="12" ry="29" transform="rotate(-45 125 125)"/>
+ </g>
+ <circle cx="100" cy="35" r="4"/>
+ <circle cx="100" cy="165" r="4"/>
+ <circle cx="35" cy="100" r="4"/>
+ <circle cx="165" cy="100" r="4"/>
+ <path d="M100 18 Q125 28 140 50 Q172 65 182 100 Q172 135 140 150 Q125 172 100 182 Q75 172 60 150 Q28 135 18 100 Q28 65 60 50 Q75 28 100 18Z"/>
+</svg>
+</div>
+
+<div class="alpana two">
+<svg viewBox="0 0 200 200">
+ <circle cx="100" cy="100" r="15"/>
+ <circle cx="100" cy="100" r="5"/>
+ <g>
+  <ellipse cx="100" cy="60" rx="12" ry="34"/>
+  <ellipse cx="100" cy="140" rx="12" ry="34"/>
+  <ellipse cx="60" cy="100" rx="34" ry="12"/>
+  <ellipse cx="140" cy="100" rx="34" ry="12"/>
+  <ellipse cx="72" cy="72" rx="12" ry="30" transform="rotate(-45 72 72)"/>
+  <ellipse cx="128" cy="72" rx="12" ry="30" transform="rotate(45 128 72)"/>
+  <ellipse cx="72" cy="128" rx="12" ry="30" transform="rotate(45 72 128)"/>
+  <ellipse cx="128" cy="128" rx="12" ry="30" transform="rotate(-45 128 128)"/>
+ </g>
+ <path d="M100 12 Q130 25 155 45 Q175 70 188 100 Q175 130 155 155 Q130 175 100 188 Q70 175 45 155 Q25 130 12 100 Q25 70 45 45 Q70 25 100 12Z"/>
+</svg>
+</div>
 
 <header>
-
-    <div class="logo-area">
-        <img src="20240612_204810.png"
-             class="logo-image" alt="Sagar Culture Logo">
-
-        <div class="logo">Sagar Culture</div>
-    </div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#videos">Videos</a>
-        <a href="#welcome">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
+ <div class="logo">
+  <img src="20240612_204810.png" alt="Sagar Culture Logo">
+  <h2>Sagar Culture</h2>
+ </div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#videos">Videos</a>
+  <a href="#contact">Contact</a>
+ </nav>
 </header>
 
-<!-- HOME -->
+<main>
+<section class="hero" id="home">
+ <h1>🌸 Sagar Culture 🌸</h1>
+ <p>সংস্কৃতি, ঐতিহ্য ও প্রতিভার এক সুন্দর মিলনক্ষেত্র</p>
+</section>
 
-<div class="hero" id="home">
+<section>
+ <h2 class="section-title">আমাদের বিশেষ মুহূর্ত</h2>
+ <div class="slideshow">
+  <img id="slideImage" src="IMG_20260303_214406.jpg" alt="Sagar Culture">
+ </div>
+</section>
 
-    <h1>Welcome to <span>Sagar Culture</span></h1>
-
-    <p>
-        Welcome to my website.
-        Explore photos, music and culture.
-        Thank you for visiting!
-    </p>
-
+<div class="address-marquee">
+ <div class="address-track">
+  <span>✦ নবজাগরণ সংঘ, খাসরামকর খাঁড়াপাড়া, সাগর, দক্ষিণ ২৪ পরগনা ✦</span>
+  <span>✦ নবজাগরণ সংঘ, খাসরামকর খাঁড়াপাড়া, সাগর, দক্ষিণ ২৪ পরগনা ✦</span>
+ </div>
 </div>
-
-<!-- PHOTO SLIDESHOW -->
-
-<div class="slider">
-
-    <img src="IMG_20260303_214406.jpg"
-         class="slide active" alt="Photo 1">
-
-    <img src="1763989064449.jpg"
-         class="slide" alt="Photo 2">
-
-    <img src="1000019607.jpg"
-         class="slide" alt="Photo 3">
-
-    <img src="file_0000000093888211a6e919e61c3aaabd.png"
-         class="slide" alt="Photo 4">
-
-    <img src="1763989064449.jpg"
-         class="slide" alt="Photo 5">
-
-    <img src="1000019607.jpg"
-         class="slide" alt="Photo 6">
-
-    <img src="IMG_20260305_024706.jpg"
-         class="slide" alt="Nabajagaran Sangha Photo">
-
-    <img src="file_00000000db1081fa8cc2b3ec31dc7436.png"
-         class="slide" alt="Nabajagaran Sangha Photo">
-
-</div>
-
-<!-- PHOTO GALLERY -->
 
 <section id="gallery">
+ <h2 class="section-title">নবজাগরণ সংঘের সাংস্কৃতিক আয়োজন<br>নৃত্যের তালে প্রতিভার অন্বেষণ</h2>
+ <div class="gallery-grid">
+  <div class="gallery-card">
+   <div class="gallery-image">
+    <img src="IMG_20260305_024706.jpg" alt="প্রথম স্থান">
+    <div class="gallery-overlay"><h3>প্রথম স্থান অধিকারিণী</h3></div>
+   </div>
+   <div class="gallery-caption">নৃত্য প্রতিযোগিতা ২০২৬</div>
+  </div>
 
-    <h2>
-নবজাগরণ সংঘের সাংস্কৃতিক আয়োজন <span>নৃত্যের তালে প্রতিভার অন্বেষণ</span></h2>
+  <div class="gallery-card">
+   <div class="gallery-image">
+    <img src="IMG_20260305_024633.jpg" alt="দ্বিতীয় স্থান">
+    <div class="gallery-overlay"><h3>দ্বিতীয় স্থান অধিকারিণী</h3></div>
+   </div>
+   <div class="gallery-caption">নৃত্য প্রতিযোগিতা ২০২৬</div>
+  </div>
 
-    <div class="gallery">
-
-        <div class="gallery-card">
-
-            <img src="IMG_20260305_024706.jpg"
-                 alt="প্রথম স্থান অধিকারিণী">
-
-            <div class="gallery-caption">
-                প্রথম স্থান অধিকারিণী
-
-                <div class="gallery-subtitle">
-                    নৃত্য প্রতিযোগিতা ২০২৬
-                </div>
-            </div>
-
-        </div>
-
-        <div class="gallery-card">
-
-            <img src="IMG_20260305_024633.jpg"
-                 alt="দ্বিতীয় স্থান অধিকারিণী">
-
-            <div class="gallery-caption">
-                দ্বিতীয় স্থান অধিকারিণী
-
-                <div class="gallery-subtitle">
-                    নৃত্য প্রতিযোগিতা ২০২৬
-                </div>
-            </div>
-
-        </div>
-
-        <div class="gallery-card">
-
-            <img src="IMG_20260305_024439.jpg"
-                 alt="তৃতীয় স্থান অধিকারিণী">
-
-            <div class="gallery-caption">
-                তৃতীয় স্থান অধিকারিণী
-
-                <div class="gallery-subtitle">
-                    নৃত্য প্রতিযোগিতা ২০২৬
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
+  <div class="gallery-card">
+   <div class="gallery-image">
+    <img src="IMG_20260305_024439.jpg" alt="তৃতীয় স্থান">
+    <div class="gallery-overlay"><h3>তৃতীয় স্থান অধিকারিণী</h3></div>
+   </div>
+   <div class="gallery-caption">নৃত্য প্রতিযোগিতা ২০২৬</div>
+  </div>
+ </div>
 </section>
-
-<!-- POPULAR SONG VIDEOS -->
 
 <section id="videos">
-
-    <h2> Veideo <span>section</span></h2>
-
-    <div class="video-container">
-
-        <a class="video-card"
-           href="https://youtu.be/PM8Nq1LuwCw"
-           target="_blank" rel="noopener">
-
-            <img src="https://img.youtube.com/vi/PM8Nq1LuwCw/hqdefault.jpg"
-                 alt="Popular Song Video 1">
-
-            <h3>লজ্জা করে লজ্জা করে</h3>
-
-        </a>
-
-        <a class="video-card"
-           href="https://youtu.be/fBVS6wn1pwQ"
-           target="_blank" rel="noopener">
-
-            <img src="https://img.youtube.com/vi/fBVS6wn1pwQ/hqdefault.jpg"
-                 alt="Popular Song Video 2">
-
-            <h3>সত্যম শিবম সুন্দরম</h3>
-
-        </a>
-
-        <a class="video-card"
-           href="https://youtu.be/fBVS6wn1pwQ"
-           target="_blank" rel="noopener">
-
-            <img src="https://i.ytimg.com/vi/FzOrMFFxuqE/maxresdefault.jpg"
-                 alt="Popular Song Video 3">
-
-            <h3>আছে গৌর নিতাই</h3>
-
-        </a>
-    
-        <a class="video-card"
-           href="https://youtu.be/GKRcyZimWhg"
-           target="_blank" rel="noopener">
-
-            <img src="https://img.youtube.com/vi/GKRcyZimWhg/hqdefault.jpg"
-                 alt="New YouTube Video">
-
-            <h3>নৃত্য প্রতিযোগিতা ফাইনাল রাউন্ড</h3>
-
-        </a>
-</a>
-    
-        <a class="video-card"
-           href="https://youtu.be/GKRcyZimWhg"
-           target="_blank" rel="noopener">
-
-            <img src="https://img.youtube.com/vi/GKRcyZimWhg/maxresdefault.jpg"
-                 alt="New YouTube Video">
-
-            <h3>নৃত্য প্রতিযোগিতা ফাইনাল রাউন্ড</h3>
-
-        </a>
-    
-    
-        <a class="video-card"
-           href="https://youtu.be/GKRcyZimWhg"
-           target="_blank" rel="noopener">
-
-            <img src="https://img.youtube.com/vi/r1MBJvC_zbA/maxresdefault.jpg"
-                 alt="New YouTube Video">
-
-            <h3>নৃত্য প্রতিযোগিতা প্রথম রাউন্ড</h3>
-
-        </a>
-        
-    </div>
-
-    <!-- YOUTUBE CHANNEL -->
-
-    <div class="channel">
-
-        <a href="https://www.youtube.com/@Sagarculture"
-           target="_blank" rel="noopener">
-
-            Visit YouTube Channel
-
-        </a>
-
-    </div>
-
+ <h2 class="section-title">আমাদের ভিডিও</h2>
+ <div class="video-grid">
+  <div class="video-card">
+   <a href="https://youtu.be/PM8Nq1LuwCw" target="_blank">
+    <img src="https://img.youtube.com/vi/PM8Nq1LuwCw/hqdefault.jpg" alt="">
+    <h3>লজ্জা করে লজ্জা করে</h3>
+   </a>
+  </div>
+  <div class="video-card">
+   <a href="https://youtu.be/fBVS6wn1pwQ" target="_blank">
+    <img src="https://img.youtube.com/vi/fBVS6wn1pwQ/hqdefault.jpg" alt="">
+    <h3>সত্যম শিবম সুন্দরম</h3>
+   </a>
+  </div>
+  <div class="video-card">
+   <a href="https://youtu.be/fBVS6wn1pwQ" target="_blank">
+    <img src="https://img.youtube.com/vi/FzOrMFFxuqE/hqdefault.jpg" alt="">
+    <h3>আছে গৌর নিতাই</h3>
+   </a>
+  </div>
+  <div class="video-card">
+   <a href="https://youtu.be/GKRcyZimWhg" target="_blank">
+    <img src="https://img.youtube.com/vi/GKRcyZimWhg/hqdefault.jpg" alt="">
+    <h3>নৃত্য প্রতিযোগিতা ফাইনাল রাউন্ড</h3>
+   </a>
+  </div>
+  <div class="video-card">
+   <a href="https://youtu.be/GKRcyZimWhg" target="_blank">
+    <img src="https://img.youtube.com/vi/GKRcyZimWhg/maxresdefault.jpg" alt="">
+    <h3>নৃত্য প্রতিযোগিতা</h3>
+   </a>
+  </div>
+  <div class="video-card">
+   <a href="https://youtu.be/GKRcyZimWhg" target="_blank">
+    <img src="https://img.youtube.com/vi/r1MBJvC_zbA/maxresdefault.jpg" alt="">
+    <h3>সাংস্কৃতিক অনুষ্ঠান</h3>
+   </a>
+  </div>
+ </div>
+ <p style="text-align:center;margin-top:25px">
+  <a href="https://www.youtube.com/@Sagarculture" target="_blank">আমাদের YouTube চ্যানেল দেখুন</a>
+ </p>
 </section>
 
-<!-- NABAJAGARAN SANGHA MESSAGE -->
-
-<section id="welcome">
-
-    <div class="welcome-message">
-
-        <h2>🌸 নবজাগরণ সংঘের পক্ষ থেকে আন্তরিক শুভেচ্ছা ও অভিনন্দন 🌸</h2>
-
-        <p>
-            আমাদের নবজাগরণ সংঘের এই ছোট্ট প্রয়াসে আপনাদের সকলকে
-            জানাই আন্তরিক স্বাগতম ও ভালোবাসা।
-        </p>
-
-        <p>
-            সংস্কৃতি, ঐক্য, সম্প্রীতি এবং প্রতিভার বিকাশের লক্ষ্যে
-            আমাদের এই পথচলা। আমাদের প্রতিটি অনুষ্ঠান, প্রতিযোগিতা
-            ও সুন্দর মুহূর্তের স্মৃতি আপনাদের সঙ্গে ভাগ করে নিতেই
-            এই ওয়েবসাইটের আয়োজন।
-        </p>
-
-        <p>
-            আপনাদের ভালোবাসা, সহযোগিতা ও আশীর্বাদই আমাদের
-            এগিয়ে চলার অনুপ্রেরণা।
-        </p>
-
-        <p>
-            <strong>
-                সকলের সহযোগিতায় নব জাগরণ সংঘ এগিয়ে চলুক
-                নতুন স্বপ্ন ও নতুন সম্ভাবনার পথে।
-            </strong>
-        </p>
-
-        <p>
-            ইতি,<br>
-            <strong>নবজাগরণ সংঘের সকল সদস্য/সদস্যাবৃন্দ।</strong>
-        </p>
-
-    </div>
-
+<section>
+ <div class="welcome">
+  <h2>🌸 নবজাগরণ সংঘের পক্ষ থেকে আন্তরিক শুভেচ্ছা ও অভিনন্দন 🌸</h2>
+  <p>নবজাগরণ সংঘের পক্ষ থেকে সকলকে জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা। আমাদের এই সাংস্কৃতিক আয়োজন শুধু একটি অনুষ্ঠান নয়, এটি আমাদের সংস্কৃতি, ঐক্য ও সম্প্রীতির এক সুন্দর মিলনক্ষেত্র।</p>
+  <p>নাচ, গান এবং নানা সাংস্কৃতিক কর্মকাণ্ডের মাধ্যমে নতুন প্রতিভাকে তুলে ধরা এবং সকলের মধ্যে আনন্দ ভাগ করে নেওয়াই আমাদের মূল উদ্দেশ্য।</p>
+  <p>আপনাদের উপস্থিতি, ভালোবাসা ও সহযোগিতা আমাদের এই পথচলাকে আরও সুন্দর করে তুলেছে।</p>
+  <p>সকলের সহযোগিতায় নব জাগরণ সংঘ এগিয়ে চলুক নতুন স্বপ্ন ও নতুন সম্ভাবনার পথে।</p>
+  <p>ইতি,<br>নবজাগরণ সংঘের সকল সদস্য/সদস্যাবৃন্দ।</p>
+ </div>
 </section>
 
-<!-- CONTACT -->
-
-<section id="contact" class="contact">
-
-    <h2>Contact <span>Me</span></h2>
-
-    <p>Thank you for visiting Sagar Culture.</p>
-
+<section id="contact">
+ <h2 class="section-title">যোগাযোগ করুন</h2>
+ <div class="contact-box">
+  <h3>Sagar Culture | Anubhab Das</h3>
+  <p class="contact-note">Email: papudas2102007@gmail.com</p>
+  <div class="contact-buttons">
+   <a href="mailto:papudas2102007@gmail.com">Email করুন</a>
+   <button onclick="copyEmail()">Copy Email</button>
+   <button disabled>WhatsApp</button>
+   <a href="https://www.youtube.com/@Sagarculture" target="_blank">YouTube</a>
+  </div>
+ </div>
 </section>
-
-<!-- FOOTER -->
+</main>
 
 <footer>
-
-    © 2026 Anubhab Das. All Rights Reserved.
-
+ © 2026 Anubhab Das. All Rights Reserved.
 </footer>
 
-<!-- SLIDESHOW SCRIPT -->
-
 <script>
+const slides=[
+ "IMG_20260303_214406.jpg",
+ "1763989064449.jpg",
+ "1000019607.jpg",
+ "file_0000000093888211a6e919e61c3aaabd.png",
+ "1763989064449.jpg",
+ "1000019607.jpg",
+ "IMG_20260305_024706.jpg",
+ "file_00000000db1081fa8cc2b3ec31dc7436.png"
+];
+let slideIndex=0;
+const slideImage=document.getElementById("slideImage");
 
-const slides = document.querySelectorAll(".slider .slide");
+if(slides.length>1){
+ setInterval(()=>{
+  slideIndex=(slideIndex+1)%slides.length;
+  slideImage.src=slides[slideIndex];
+ },3000);
+}
 
-let currentSlide = 0;
-
-setInterval(() => {
-
-    slides[currentSlide].classList.remove("active");
-
-    currentSlide = (currentSlide + 1) % slides.length;
-
-    slides[currentSlide].classList.add("active");
-
-}, 3000);
-
+function copyEmail(){
+ const email="papudas2102007@gmail.com";
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(email)
+   .then(()=>alert("Email কপি হয়েছে"))
+   .catch(()=>fallbackCopy(email));
+ }else{
+  fallbackCopy(email);
+ }
+}
+function fallbackCopy(email){
+ const input=document.createElement("textarea");
+ input.value=email;
+ document.body.appendChild(input);
+ input.select();
+ document.execCommand("copy");
+ input.remove();
+ alert("Email কপি হয়েছে");
+}
 </script>
 
 </body>
-</html>
+     </html>
